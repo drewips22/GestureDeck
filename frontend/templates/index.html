@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GestureDeck AI - AI-Powered Touchless Stream & Productivity Controller">
+    <title>GestureDeck AI — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ═══════ HEADER ═══════ -->
+    <header class="header" id="main-header">
+        <div class="header__logo">
+            <div class="header__logo-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="url(#grad1)" stroke-width="2.5" fill="none"/>
+                    <path d="M12 22V14L16 10L20 14V22" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16" cy="16" r="3" fill="url(#grad1)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#00f0ff"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div>
+                <h1 class="header__title">GestureDeck <span class="text-gradient">AI</span></h1>
+                <p class="header__subtitle">Touchless Stream Controller v3</p>
+            </div>
+        </div>
+        <div class="header__status">
+            <div class="header__tabs">
+                <button class="tab-btn tab-btn--active" id="tab-dashboard" onclick="switchTab('dashboard')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </button>
+                <button class="tab-btn" id="tab-config" onclick="switchTab('config')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                    Gestures
+                    <span class="tab-badge" id="disabled-count"></span>
+                </button>
+                <button class="tab-btn" id="tab-profiles" onclick="switchTab('profiles')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profiles
+                </button>
+                <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Settings
+                </button>
+            </div>
+            <div class="status-badge" id="status-badge">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════ TOAST ═══════ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══════ TAB: DASHBOARD ═══════ -->
+    <div class="tab-content" id="tab-content-dashboard">
+        <main class="dashboard" id="dashboard">
+            <!-- Camera Feed -->
+            <section class="card card--camera" id="camera-section">
+                <div class="card__header">
+                    <h2 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        Live Camera
+                    </h2>
+                    <span class="badge badge--live" id="fps-badge">-- FPS</span>
+                </div>
+                <div class="camera-container" id="camera-container">
+                    <img src="/video_feed" alt="Camera Feed" class="camera-feed" id="camera-feed">
+                    <div class="camera-overlay" id="camera-overlay">
+                        <div class="gesture-indicator" id="gesture-indicator">
+                            <span class="gesture-emoji" id="gesture-emoji">👋</span>
+                            <span class="gesture-name" id="gesture-name">Waiting...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Panel -->
+            <section class="card card--action" id="action-section">
+                <div class="card__header">
+                    <h2 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        Current Action
+                    </h2>
+                    <span class="badge" id="profile-badge" style="background:rgba(168,85,247,.1);color:var(--neon-purple);border:1px solid rgba(168,85,247,.2);font-size:.6rem">default</span>
+                </div>
+                <div class="action-display" id="action-display">
+                    <div class="action-gesture">
+                        <span class="action-gesture__emoji" id="action-emoji">🖐️</span>
+                        <div>
+                            <div class="action-gesture__label">Current Gesture</div>
+                            <div class="action-gesture__name" id="current-gesture-name">NONE</div>
+                        </div>
+                    </div>
+                    <div class="action-confidence">
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <span class="confidence-value" id="confidence-value">0%</span>
+                    </div>
+                    <div class="action-triggered" id="action-triggered">
+                        <div class="action-triggered__label">Last Triggered Action</div>
+                        <div class="action-triggered__name" id="last-action-name">—</div>
+                    </div>
+                </div>
+
+                <!-- Finger States -->
+                <div class="card__header" style="margin-top: 1rem;">
+                    <h2 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v7"/><path d="M6 15v-3a2 2 0 0 0-4 0v4a8 8 0 0 0 16 0v-5a2 2 0 0 0-4 0"/></svg>
+                        Finger States
+                    </h2>
+                </div>
+                <div class="finger-states" id="finger-states">
+                    <div class="finger" id="finger-thumb"><div class="finger__indicator"></div><span class="finger__label">Thumb</span></div>
+                    <div class="finger" id="finger-index"><div class="finger__indicator"></div><span class="finger__label">Index</span></div>
+                    <div class="finger" id="finger-middle"><div class="finger__indicator"></div><span class="finger__label">Middle</span></div>
+                    <div class="finger" id="finger-ring"><div class="finger__indicator"></div><span class="finger__label">Ring</span></div>
+                    <div class="finger" id="finger-pinky"><div class="finger__indicator"></div><span class="finger__label">Pinky</span></div>
+                </div>
+
+                <!-- Gesture Map -->
+                <div class="card__header" style="margin-top: .5rem;">
+                    <h2 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg>
+                        Gesture Map
+                    </h2>
+                    <button class="btn btn--ghost btn--sm" onclick="switchTab('config')">Edit →</button>
+                </div>
+                <div class="gesture-map" id="gesture-map"></div>
+            </section>
+
+            <!-- Activity Logs -->
+            <section class="card card--logs" id="logs-section">
+                <div class="card__header">
+                    <h2 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Activity Logs
+                    </h2>
+                    <button class="btn btn--ghost" id="clear-logs-btn" onclick="clearLogs()">Clear</button>
+                </div>
+                <div class="logs-container" id="logs-container">
+                    <div class="log-empty" id="log-empty">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <p>No actions triggered yet.<br>Show a gesture to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ═══════ TAB: GESTURE CONFIG ═══════ -->
+    <div class="tab-content tab-content--hidden" id="tab-content-config">
+        <div class="config-page">
+            <div class="config-header">
+                <div>
+                    <h2 class="config-header__title">⚡ Gesture Configuration</h2>
+                    <p class="config-header__sub">Atur aksi yang dipicu oleh setiap gesture. Perubahan langsung disimpan.</p>
+                </div>
+            </div>
+            <div class="config-list" id="config-list">
+                <div class="config-loading" id="config-loading">
+                    <div class="spinner"></div>
+                    <span>Loading gesture config...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ TAB: PROFILES ═══════ -->
+    <div class="tab-content tab-content--hidden" id="tab-content-profiles">
+        <div class="config-page">
+            <div class="config-header">
+                <div>
+                    <h2 class="config-header__title">👤 Profiles</h2>
+                    <p class="config-header__sub">Kelola multiple konfigurasi gesture. Switch antar profile sesuai kebutuhan.</p>
+                </div>
+                <div style="display:flex;gap:.5rem">
+                    <input class="config-input" id="new-profile-name" type="text" placeholder="New profile name..." style="width:180px">
+                    <button class="btn btn--primary" onclick="createProfile()">+ Create</button>
+                </div>
+            </div>
+            <div class="config-list" id="profiles-list">
+                <div class="config-loading" id="profiles-loading">
+                    <div class="spinner"></div>
+                    <span>Loading profiles...</span>
+                </div>
+            </div>
+
+            <!-- Combos Section -->
+            <div class="config-header" style="margin-top:2rem">
+                <div>
+                    <h2 class="config-header__title">⚡ Gesture Combos</h2>
+                    <p class="config-header__sub">Urutan gesture yang memicu aksi spesial. Contoh: Peace → Fist = Mute.</p>
+                </div>
+            </div>
+            <div class="config-list" id="combos-list"></div>
+        </div>
+    </div>
+
+    <!-- ═══════ TAB: SETTINGS ═══════ -->
+    <div class="tab-content tab-content--hidden" id="tab-content-settings">
+        <div class="config-page">
+            <div class="config-header">
+                <div>
+                    <h2 class="config-header__title">⚙️ Settings</h2>
+                    <p class="config-header__sub">Pengaturan deteksi dan fitur tambahan.</p>
+                </div>
+            </div>
+            <div class="settings-grid">
+                <div class="config-item">
+                    <div class="config-item__header" style="cursor:default">
+                        <span class="config-item__emoji">🤖</span>
+                        <div class="config-item__info">
+                            <div class="config-item__name">Face Detection</div>
+                            <div class="config-item__desc">Deteksi ekspresi wajah (senyum, kedip, buka mulut) sebagai trigger</div>
+                        </div>
+                        <div class="config-item__controls">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-face-detection" onchange="updateSetting('face_detection_enabled', this.checked)">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-item__header" style="cursor:default">
+                        <span class="config-item__emoji">👋</span>
+                        <div class="config-item__info">
+                            <div class="config-item__name">Dynamic Gestures</div>
+                            <div class="config-item__desc">Deteksi gerakan (swipe, circle, pinch) selain pose statis</div>
+                        </div>
+                        <div class="config-item__controls">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-dynamic-gestures" checked onchange="updateSetting('dynamic_gestures_enabled', this.checked)">
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-item__header" style="cursor:default">
+                        <span class="config-item__emoji">🎯</span>
+                        <div class="config-item__info">
+                            <div class="config-item__name">Confidence Threshold</div>
+                            <div class="config-item__desc">Minimum confidence untuk mendeteksi gesture</div>
+                        </div>
+                        <div class="config-item__controls" style="gap:1rem">
+                            <input class="config-input" id="setting-confidence" type="number" min="0.5" max="0.99" step="0.05" value="0.75" style="width:70px" onchange="updateSetting('confidence_threshold', parseFloat(this.value))">
+                        </div>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-item__header" style="cursor:default">
+                        <span class="config-item__emoji">⏱️</span>
+                        <div class="config-item__info">
+                            <div class="config-item__name">Hold Frames</div>
+                            <div class="config-item__desc">Jumlah frame berturut-turut sebelum gesture dikonfirmasi</div>
+                        </div>
+                        <div class="config-item__controls" style="gap:1rem">
+                            <input class="config-input" id="setting-hold-frames" type="number" min="3" max="20" step="1" value="8" style="width:70px" onchange="updateSetting('gesture_hold_frames', parseInt(this.value))">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="status-bar" id="status-bar">
+        <div class="status-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>FPS: <strong id="footer-fps">--</strong></span>
+        </div>
+        <div class="status-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>OBS: <strong id="footer-obs" class="text-placeholder">Not Connected</strong></span>
+        </div>
+        <div class="status-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>CAM: <strong id="footer-cam" class="text-success">Active</strong></span>
+        </div>
+        <div class="status-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span>Gestures: <strong id="footer-gestures" class="text-success">--</strong></span>
+        </div>
+        <div class="status-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile: <strong id="footer-profile" class="text-success">default</strong></span>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

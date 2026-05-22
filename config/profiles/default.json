@@ -1,0 +1,248 @@
+{
+  "gestures": {
+    "PEACE": {
+      "enabled": true,
+      "label": "Peace Sign",
+      "emoji": "✌️",
+      "action_type": "obs",
+      "action": "switch_scene",
+      "params": {
+        "scene_name": "Scene 2"
+      },
+      "cooldown_ms": 1500,
+      "description": "Switch OBS Scene (Scene 2)"
+    },
+    "THUMBS_UP": {
+      "enabled": true,
+      "label": "Thumbs Up",
+      "emoji": "👍",
+      "action_type": "soundboard",
+      "action": "play_sound",
+      "params": {
+        "sound": "applause.wav"
+      },
+      "cooldown_ms": 2000,
+      "description": "Play Applause Sound"
+    },
+    "ONE_FINGER": {
+      "enabled": true,
+      "label": "One Finger",
+      "emoji": "☝️",
+      "action_type": "obs",
+      "action": "toggle_mic",
+      "params": {
+        "source_name": "Mic/Aux"
+      },
+      "cooldown_ms": 1500,
+      "description": "Toggle Mic Mute"
+    },
+    "WAVE": {
+      "enabled": true,
+      "label": "Open Hand",
+      "emoji": "👋",
+      "action_type": "obs",
+      "action": "start_recording",
+      "params": {},
+      "cooldown_ms": 2000,
+      "description": "Start OBS Recording"
+    },
+    "FIST": {
+      "enabled": true,
+      "label": "Fist",
+      "emoji": "✊",
+      "action_type": "obs",
+      "action": "stop_recording",
+      "params": {},
+      "cooldown_ms": 2000,
+      "description": "Stop OBS Recording"
+    },
+    "ROCK": {
+      "enabled": true,
+      "label": "Rock Sign",
+      "emoji": "🤟",
+      "action_type": "macro",
+      "action": "press_key",
+      "params": {
+        "key": "f1"
+      },
+      "cooldown_ms": 1500,
+      "description": "Press F1"
+    },
+    "CALL_ME": {
+      "enabled": false,
+      "label": "Call Me",
+      "emoji": "🤙",
+      "action_type": "macro",
+      "action": "press_key",
+      "params": {
+        "key": "f2"
+      },
+      "cooldown_ms": 1500,
+      "description": "Press F2"
+    },
+    "SWIPE_LEFT": {
+      "enabled": true,
+      "label": "Swipe Left",
+      "emoji": "👈",
+      "action_type": "system",
+      "action": "media_prev",
+      "params": {},
+      "cooldown_ms": 1500,
+      "description": "Previous Track"
+    },
+    "SWIPE_RIGHT": {
+      "enabled": true,
+      "label": "Swipe Right",
+      "emoji": "👉",
+      "action_type": "system",
+      "action": "media_next",
+      "params": {},
+      "cooldown_ms": 1500,
+      "description": "Next Track"
+    },
+    "SWIPE_UP": {
+      "enabled": true,
+      "label": "Swipe Up",
+      "emoji": "👆",
+      "action_type": "system",
+      "action": "volume_up",
+      "params": {
+        "step": "10"
+      },
+      "cooldown_ms": 1000,
+      "description": "Volume Up"
+    },
+    "SWIPE_DOWN": {
+      "enabled": true,
+      "label": "Swipe Down",
+      "emoji": "👇",
+      "action_type": "system",
+      "action": "volume_down",
+      "params": {
+        "step": "10"
+      },
+      "cooldown_ms": 1000,
+      "description": "Volume Down"
+    },
+    "CIRCLE": {
+      "enabled": true,
+      "label": "Circle",
+      "emoji": "⭕",
+      "action_type": "system",
+      "action": "screenshot",
+      "params": {},
+      "cooldown_ms": 2000,
+      "description": "Take Screenshot"
+    },
+    "PINCH_IN": {
+      "enabled": true,
+      "label": "Pinch In",
+      "emoji": "🤏",
+      "action_type": "system",
+      "action": "volume_mute",
+      "params": {},
+      "cooldown_ms": 1500,
+      "description": "Toggle Mute"
+    },
+    "PINCH_OUT": {
+      "enabled": false,
+      "label": "Pinch Out",
+      "emoji": "🖐️",
+      "action_type": "system",
+      "action": "media_play_pause",
+      "params": {},
+      "cooldown_ms": 1500,
+      "description": "Play/Pause Media"
+    },
+    "FACE_SMILE": {
+      "enabled": false,
+      "label": "Smile",
+      "emoji": "😊",
+      "action_type": "soundboard",
+      "action": "play_sound",
+      "params": {
+        "sound": "ding.wav"
+      },
+      "cooldown_ms": 3000,
+      "description": "Play Ding Sound"
+    },
+    "FACE_BLINK": {
+      "enabled": false,
+      "label": "Blink",
+      "emoji": "😑",
+      "action_type": "system",
+      "action": "media_play_pause",
+      "params": {},
+      "cooldown_ms": 2000,
+      "description": "Play/Pause Media"
+    },
+    "FACE_MOUTH_OPEN": {
+      "enabled": false,
+      "label": "Mouth Open",
+      "emoji": "😮",
+      "action_type": "macro",
+      "action": "press_key",
+      "params": {
+        "key": "space"
+      },
+      "cooldown_ms": 2000,
+      "description": "Press Space"
+    },
+    "FACE_WINK_LEFT": {
+      "enabled": false,
+      "label": "Wink Left",
+      "emoji": "😉",
+      "action_type": "obs",
+      "action": "switch_scene",
+      "params": {
+        "scene_name": "Scene 1"
+      },
+      "cooldown_ms": 2000,
+      "description": "Switch to Scene 1"
+    },
+    "FACE_EYEBROW_RAISE": {
+      "enabled": false,
+      "label": "Eyebrow Raise",
+      "emoji": "🤨",
+      "action_type": "system",
+      "action": "screenshot",
+      "params": {},
+      "cooldown_ms": 3000,
+      "description": "Take Screenshot"
+    }
+  },
+  "settings": {
+    "confidence_threshold": 0.75,
+    "gesture_hold_frames": 8,
+    "max_hands": 1,
+    "face_detection_enabled": false,
+    "dynamic_gestures_enabled": true,
+    "obs": {
+      "host": "localhost",
+      "port": 4455,
+      "password": ""
+    },
+    "combos": [
+      {
+        "name": "peace_fist_mute",
+        "sequence": ["PEACE", "FIST"],
+        "timeout_ms": 2000,
+        "action_type": "system",
+        "action": "volume_mute",
+        "params": {},
+        "description": "Quick Mute (Peace → Fist)",
+        "enabled": true
+      },
+      {
+        "name": "thumbs_wave_screenshot",
+        "sequence": ["THUMBS_UP", "WAVE"],
+        "timeout_ms": 2500,
+        "action_type": "system",
+        "action": "screenshot",
+        "params": {},
+        "description": "Screenshot (Thumbs → Wave)",
+        "enabled": true
+      }
+    ]
+  }
+}
